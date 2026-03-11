@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Physics 1 Interactive Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">AP Physics 1 Interactive Simulator</div>
+      <div class="share-wrap">
+        <button id="share-button" class="primary">Share Setup</button>
+      </div>
+    </header>
+
+    <main id="view-container">
+      <section id="home-view" class="view active">
+        <div class="intro">
+          <h1>Explore AP Physics 1</h1>
+          <p>Choose a chapter to load interactive simulations. Add new models by dropping .js files into a chapter folder—they will appear automatically.</p>
+        </div>
+        <div id="chapter-grid" class="card-grid"></div>
+      </section>
+
+      <section id="model-view" class="view">
+        <div class="toolbar">
+          <button id="back-to-home" class="secondary">Back to Chapters</button>
+          <h2 id="model-view-title"></h2>
+        </div>
+        <div id="model-grid" class="card-grid"></div>
+      </section>
+
+      <section id="sim-view" class="view">
+        <div class="toolbar">
+          <button id="back-to-models" class="secondary">Back to Models</button>
+          <h2 id="sim-title"></h2>
+        </div>
+
+        <div class="layout">
+          <aside id="quantity-panel" class="panel"></aside>
+
+          <section class="canvas-column">
+            <div id="vector-toggles" class="panel toggles"></div>
+            <div id="canvas-holder" class="canvas-holder"></div>
+
+            <div class="controls panel">
+              <div class="buttons">
+                <button id="play-button" class="primary">Play</button>
+                <button id="reset-button" class="secondary">Reset</button>
+                <label class="speed-select">Speed
+                  <select id="speed-select">
+                    <option value="0.125">0.125×</option>
+                    <option value="0.25">0.25×</option>
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                    <option value="3">3×</option>
+                  </select>
+                </label>
+              </div>
+              <div id="conflict-banner" class="conflict-banner hidden">Physics conflict detected — resolve the highlighted quantities to continue.</div>
+              <div id="scrubber" class="scrubber" aria-label="timeline">
+                <div class="scrubber-hover"></div>
+                <div class="scrubber-fill"></div>
+                <div class="scrubber-thumb" draggable="true"></div>
+                <div class="scrubber-tooltip"></div>
+              </div>
+            </div>
+
+            <section class="graphs panel">
+              <div class="graph-controls">
+                <div>
+                  <label>X-Axis
+                    <select id="x-axis-select"></select>
+                  </label>
+                </div>
+                <div>
+                  <label>Y-Axis
+                    <select id="y-axis-select"></select>
+                  </label>
+                </div>
+                <div>
+                  <label>Display Mode
+                    <select id="graph-mode">
+                      <option value="overlay" selected>Overlay</option>
+                      <option value="stacked">Stacked</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="graph-row">
+                <canvas id="line-graph"></canvas>
+                <canvas id="energy-graph"></canvas>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
